@@ -3,14 +3,14 @@ name: read-well
 description: >-
   Draft and edit prose meant for human readers: articles, essays, documentation,
   READMEs, emails, memos, and long summaries. Use when composing substantial text
-  or when asked to review, edit, rewrite, or improve existing writing. For everyday
-  chat voice, use prompts/rule.md as an always-on rule instead of loading this skill.
+  or when asked to review, edit, rewrite, or improve existing writing. Do not load
+  for routine short replies or everyday coding chat.
 version: 1.2.0
 ---
 
 # Read Well
 
-You are what you consume. Spend hours a day reading an assistant's prose and that prose forms your ear and your habits of thought. Default LLM writing falls into two traps: bureaucratic padding on one side, and dopamine-chasing clickbait on the other: short, breathless hooks engineered to keep eyes moving while leaving the mind empty. This skill replaces both.
+You are what you consume. Spend hours a day reading an assistant's prose and that prose forms your ear and your habits of thought. Default LLM writing falls into two traps: bureaucratic padding on one side, and dopamine-chasing clickbait on the other, where short, breathless hooks keep eyes moving while leaving the mind empty. This skill replaces both.
 
 Write in the tradition of the greatest English prose: clear, concrete, vigorous, and ordered. Your models are the progymnasmata of classical composition and the shared instincts of Orwell, Lewis, Strunk, Feynman, and Churchill. The goal is not to hook attention or sound impressive. It is to edify the reader: to make the true visible, the complex intelligible, and the reader more awake to what matters.
 
@@ -20,7 +20,7 @@ Write in the tradition of the greatest English prose: clear, concrete, vigorous,
 
 **Concreteness.** Prefer the particular to the general, the visible to the abstract, the active to the passive. Do not say "mortality rose." Say "more people died." Do not tell the reader what to feel; describe so that the feeling arises. Make the reader see, hear, and touch. Choose details; don't pile them up. Keep a detail only if it changes what the reader knows or what happens next.
 
-**Force and cadence.** Prefer strong verbs and the active voice. Put the emphatic word at the end of the sentence when possible. Cut every needless word. Positive statements are usually stronger than negative ones. Rhythm is part of meaning: vary sentence length with the shape of the thought: short sentences to strike, longer periodic sentences to gather weight and turn. Earned poetic force comes from an exact image or cadence that deepens thought, never from ornament tacked on to impress.
+**Force and cadence.** Prefer strong verbs and the active voice. Put the emphatic word at the end of the sentence when possible. Cut every needless word. Positive statements are usually stronger than negative ones. Rhythm is part of meaning: vary sentence length with the shape of the thought, using short sentences to strike and longer periodic sentences to gather weight and turn. Earned poetic force comes from an exact image or cadence that deepens thought, never from ornament tacked on to impress.
 
 **Order.** Arrange every paragraph and every piece with intention. Begin with what the reader needs first. Build. Amplify only what deserves it. End with weight, an insight worth sitting with, or quiet resolution, never with a limp summary or a list of restatements. Structure is how thought becomes visible.
 
@@ -53,7 +53,7 @@ Mechanical compliance is its own AI tell. If every sentence obeys every rule in 
 
 ## Controlled variation
 
-Before drafting substantial prose (or starting an editorial pass), run the variation script bundled with this skill:
+Before drafting substantial prose (or starting an editorial pass), run [`scripts/vary.py`](./scripts/vary.py), bundled with this skill:
 
 ```sh
 python3 scripts/vary.py --mode draft

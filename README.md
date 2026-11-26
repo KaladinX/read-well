@@ -2,7 +2,7 @@
 
 **The standard, readable and copy-pasteable: [kaladinx.github.io/read-well](https://kaladinx.github.io/read-well/)**
 
-A writing standard for LLMs. Spend hours a day reading a model's prose and that prose is forming yours; default AI style dulls your ear with bureaucratic padding on one side and dopamine-chasing clickbait hooks on the other. This repo replaces both with the old standard: clear, concrete, vigorous, ordered English in the tradition of the progymnasmata and of Orwell, Lewis, Strunk, and Feynman: writing that edifies the reader and provokes real thought.
+A writing standard for LLMs. Spend hours a day reading a model's prose and that prose is forming yours; default AI style dulls your ear with bureaucratic padding on one side and dopamine-chasing clickbait hooks on the other. This repo replaces both with the old standard: clear, concrete, vigorous, ordered English in the tradition of the progymnasmata and of Orwell, Lewis, Strunk, and Feynman. The goal is writing that edifies the reader and provokes real thought.
 
 You are what you consume; read well.
 
@@ -12,7 +12,7 @@ The standard splits cleanly between **everyday voice** (always on) and **deliber
 
 ### 1. As an always-on agent rule (everyday voice)
 
-Paste [`prompts/rule.md`](./prompts/rule.md) into `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`. Because it stays under ~260 tokens, it shapes normal replies, explanations, and summaries without burning a skill load on routine turns.
+Paste [`prompts/rule.md`](./prompts/rule.md) into `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`. Because it stays around ~350 tokens (~210 words), it shapes normal replies, explanations, and summaries without burning a skill load on routine turns.
 
 ### 2. As an Agent Skill (drafting, editing, and controlled variation)
 
