@@ -18,7 +18,13 @@ Paste [`prompts/rule.md`](./prompts/rule.md) into `CLAUDE.md`, `AGENTS.md`, or `
 
 For Claude Code, Antigravity, claude.ai, and other tools that support [Agent Skills](https://agentskills.io). [`SKILL.md`](./SKILL.md) handles substantial writing (articles, essays, docs, READMEs, emails) and a four-pass editing workflow: tells and hooks, then flab, then force/cadence/order, gated by five questions.
 
-It also bundles [`scripts/vary.py`](./scripts/vary.py), a zero-dependency randomizer that prevents mechanical rule-compliance, the second-order AI tell where every sentence obeys the checklist in lockstep. Before drafting or editing, it rolls either a relaxed surface habit or a classical *progymnasmata* move, while keeping the core floor (clarity, honesty, facts, no clickbait) fixed.
+It also bundles three zero-dependency tools and a reference library:
+
+- [`scripts/vary.py`](./scripts/vary.py): a register-aware randomizer (`--register essay|tech|memo`) that prevents mechanical rule-compliance, the second-order AI tell where every sentence obeys the checklist in lockstep. Before drafting or editing, it rolls either a relaxed surface habit or a structural move while keeping the core floor (clarity, honesty, facts, no clickbait) fixed.
+- [`scripts/check.py`](./scripts/check.py): a diagnostic scanner for drafts and docs that reports em-dash density, filler/clickbait hits, stacked one-sentence paragraphs, and sentence-length variance without auto-editing.
+- [`references/exemplars.md`](./references/exemplars.md): annotated public-domain passages (King James Ecclesiastes, Bacon, Hazlitt, Lincoln) plus a technical example showing structure, cadence, and earned imagery in action.
+- [`evals/prompts.md`](./evals/prompts.md): six test prompts and a scoring rubric to benchmark models with and without the standard.
+- [`scripts/sync_site.py`](./scripts/sync_site.py): keeps [`index.html`](./index.html) in sync with `prompts/*.md` (`--check` for verification).
 
 ```sh
 git clone https://github.com/KaladinX/read-well
@@ -32,11 +38,13 @@ cp -r read-well your-repo/.claude/skills/read-well
 # or: cp -r read-well your-repo/.agents/skills/read-well
 ```
 
-Test the variation roller directly:
+Try the helper scripts directly:
 
 ```sh
-python3 scripts/vary.py --mode draft
+python3 scripts/vary.py --mode draft --register essay
 python3 scripts/vary.py --list
+python3 scripts/check.py README.md
+python3 scripts/sync_site.py --check
 ```
 
 ### 3. As a prompt (web chat LLMs)

@@ -5,7 +5,7 @@ description: >-
   READMEs, emails, memos, and long summaries. Use when composing substantial text
   or when asked to review, edit, rewrite, or improve existing writing. Do not load
   for routine short replies or everyday coding chat.
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Read Well
@@ -51,17 +51,27 @@ Mechanical compliance is its own AI tell. If every sentence obeys every rule in 
 - **Perform nothing.** A planted callback, a line pleased with its own cleverness, a quirk added to sound human: the reader sees the effort and stops trusting the page. Cut any line that sounds like it is trying.
 - **Don't invent lived experience.** To write in the first person or in someone else's voice, start from real material: their notes, a voice memo, a story they have told aloud. Edit that. A memory nobody lived reads false however it is written.
 
+## Moves that provoke thought
+
+Cutting bad habits only clears the ground. For essays, articles, and serious arguments, structure the thought itself:
+
+- **Split a blurred concept.** Separate two things people routinely lump together (such as clarity and simplification, or confidence and certainty). One sharp distinction creates real insight.
+- **Go one step past the obvious.** Default AI stops at the first-order takeaway. Ask what breaks if you actually live by the claim, or what the virtue costs.
+- **Answer the strongest objection first.** State the best case against your position fairly before turning to your own claim; let genuine tension replace strawmen.
+
+When drafting essays or long prose, read [`references/exemplars.md`](./references/exemplars.md) for annotated passages showing concrete imagery, periodic rhythm, and quiet turns in action.
+
 ## Controlled variation
 
 Before drafting substantial prose (or starting an editorial pass), run [`scripts/vary.py`](./scripts/vary.py), bundled with this skill:
 
 ```sh
-python3 scripts/vary.py --mode draft
+python3 scripts/vary.py --mode draft --register essay   # or: tech, memo, general
 # or, when editing existing text:
 python3 scripts/vary.py --mode edit
 ```
 
-Run it from this skill's directory (or using its full path). It rolls a real random selection from two safe pools, either relaxing one or two surface habits (such as strict short sentences or active-only voice) or suggesting a classical rhetorical move (such as opening inside an observation, building one periodic sentence, or anchoring an idea in one fresh image).
+Run it from this skill's directory (or using its full path). Choose `--register` to match the piece (`essay`, `tech`, `memo`, or omit for `general`). It rolls a real random selection from two safe pools, either relaxing one or two surface habits (such as strict short sentences or active-only voice) or suggesting a register-appropriate structural move.
 
 - **The floor never moves:** clarity, honesty, factual accuracy, no clickbait, and no invented experience always hold.
 - **Permission, not performance:** if the rolled liberty fits the piece, let it loosen the prose naturally. Never force it, exaggerate it, or mention that you rolled it.
@@ -90,7 +100,7 @@ Revise until the answer to all five is yes.
 
 ## Mode 1: drafting substantial prose
 
-Use for articles, essays, documentation, READMEs, emails, memos, and long summaries. Run `scripts/vary.py --mode draft` first, then write directly: no announcement, no meta-commentary about style.
+Use for articles, essays, documentation, READMEs, emails, memos, and long summaries. Run [`scripts/vary.py`](./scripts/vary.py) with the matching `--register` (`essay`, `tech`, or `memo`), read [`references/exemplars.md`](./references/exemplars.md) when writing essays or reflective pieces, then write directly: no announcement, no meta-commentary about style.
 
 Two boundaries:
 
@@ -99,7 +109,11 @@ Two boundaries:
 
 ## Mode 2: editing existing text
 
-When asked to edit, review, or fix prose, run `scripts/vary.py --mode edit`, then work in ordered passes rather than one sweep. Each pass hunts one layer; each edit must make the sentence clearly better, or the sentence stays. A file needing no changes is a valid result; report it as untouched, never churn to look thorough.
+When asked to edit, review, or fix prose:
+- Run [`scripts/vary.py`](./scripts/vary.py) with `--mode edit`.
+- For longer drafts or docs, run [`scripts/check.py`](./scripts/check.py) (`python3 scripts/check.py <file>`) first to surface objective signals: em-dash density, filler/clickbait hits, stacked one-sentence paragraphs, and low sentence-length variance. Treat its output as signals to judge, never rules to apply blindly.
+
+Work in ordered passes rather than one sweep. Each pass hunts one layer; each edit must make the sentence clearly better, or the sentence stays. A file needing no changes is a valid result; report it as untouched, never churn to look thorough.
 
 1. **Tells and hooks.** Remove AI fingerprints and clickbait cadence: reflexive em dashes, forbidden filler, breathless hook lines, "Not X. Y." loops, summary interjections, attribution boilerplate.
 2. **Flab.** Cut padding words, false hedges, weak openers, buried verbs, redundant restatement. Turn passives active unless the acted-upon subject earns the lead.

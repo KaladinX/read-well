@@ -2,8 +2,8 @@
 """Controlled variation roller for Read Well.
 
 Breaks mechanical rule-obedience by randomly relaxing 1-2 surface habits or
-suggesting a classical rhetorical move, while keeping the core floor intact.
-Zero external dependencies.
+suggesting a register-appropriate rhetorical move, while keeping the core floor
+intact. Zero external dependencies.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ SURFACE_LIBERTIES: list[tuple[str, str]] = [
     ),
 ]
 
-CLASSICAL_MOVES: list[tuple[str, str]] = [
+ESSAY_MOVES: list[tuple[str, str]] = [
     (
         "Begin in the thing itself",
         "Skip the throat-clearing and the clever hook. Open inside a concrete "
@@ -56,6 +56,21 @@ CLASSICAL_MOVES: list[tuple[str, str]] = [
         "One periodic sentence",
         "Build one longer sentence whose main verb or turn arrives near the end, "
         "so the reader feels the thought gather weight.",
+    ),
+    (
+        "Split a blurred concept",
+        "Separate two things people routinely lump together (like clarity and "
+        "simplification) and let that distinction carry the piece.",
+    ),
+    (
+        "Go one step past the obvious",
+        "Push beyond the first-order takeaway. Ask what breaks if you actually "
+        "live by the claim, or what the virtue costs.",
+    ),
+    (
+        "Answer the strongest objection first",
+        "State the best case against your position fairly before turning to your "
+        "own claim; let genuine tension replace strawmen.",
     ),
     (
         "Place two things side by side",
@@ -79,6 +94,64 @@ CLASSICAL_MOVES: list[tuple[str, str]] = [
     ),
 ]
 
+TECH_MOVES: list[tuple[str, str]] = [
+    (
+        "Lead with the failure mode",
+        "Open with what actually breaks or goes wrong before naming the mechanism, "
+        "abstraction, or fix.",
+    ),
+    (
+        "Example before rule",
+        "Show one concrete command, payload, or scenario first, then state the "
+        "general rule in a single plain sentence.",
+    ),
+    (
+        "Name the tradeoff plainly",
+        "State what the design gives up right alongside what it buys; skip "
+        "salesmanship and false certainty.",
+    ),
+    (
+        "Spoken pairing aside",
+        "Keep one brief, candid side note a senior engineer would actually say "
+        "aloud while pairing, if it prevents a real mistake.",
+    ),
+    (
+        "Sharp boundary",
+        "State explicitly when NOT to use the tool or pattern; clear limits teach "
+        "more than broad praise.",
+    ),
+]
+
+MEMO_MOVES: list[tuple[str, str]] = [
+    (
+        "Decision first, reasons second",
+        "Put the recommendation, ask, or conclusion in the first sentence; let "
+        "the supporting facts follow in order of weight.",
+    ),
+    (
+        "Name the open risk",
+        "Give one direct sentence to what could still go wrong or what remains "
+        "unverified, without hedging the decision itself.",
+    ),
+    (
+        "Table-side cadence",
+        "Write like one colleague talking straight across a table: no warm-up "
+        "pleasantries, no corporate cushions, no manufactured urgency.",
+    ),
+    (
+        "Contrast two concrete paths",
+        "Lay out the real choice by showing what happens under each option, "
+        "keeping numbers and dates plain.",
+    ),
+]
+
+REGISTER_DECKS: dict[str, list[tuple[str, str]]] = {
+    "general": ESSAY_MOVES,
+    "essay": ESSAY_MOVES,
+    "tech": TECH_MOVES,
+    "memo": MEMO_MOVES,
+}
+
 EDIT_MOVES: list[tuple[str, str]] = [
     (
         "Preserve natural cadence",
@@ -95,12 +168,17 @@ EDIT_MOVES: list[tuple[str, str]] = [
         "Pay extra attention to engagement-bait openings, manufactured suspense, "
         "and tidy punchline endings; replace them with plain substance.",
     ),
+    (
+        "Check for missing tension",
+        "Flag any paragraph that states an obvious conclusion without testing it "
+        "against a concrete case or counterexample.",
+    ),
 ]
 
 
-def roll_draft(rng: random.Random) -> str:
+def roll_draft(rng: random.Random, register: str = "general") -> str:
     bucket = rng.random()
-    lines = ["Read Well: variation roll (draft)"]
+    lines = [f"Read Well: variation roll (draft, register={register})"]
 
     if bucket < 0.30:
         lines.append("Mode: Standard")
@@ -110,12 +188,20 @@ def roll_draft(rng: random.Random) -> str:
     elif bucket < 0.65:
         count = 1 if rng.random() < 0.65 else 2
         picks = rng.sample(SURFACE_LIBERTIES, k=count)
-        lines.append(f"Mode: Relaxed surface ({count} {'liberty' if count == 1 else 'liberties'})")
+        lines.append(
+            f"Mode: Relaxed surface ({count} {'liberty' if count == 1 else 'liberties'})"
+        )
         for title, desc in picks:
             lines.append(f"- {title}: {desc}")
     else:
-        title, desc = rng.choice(CLASSICAL_MOVES)
-        lines.append("Mode: Controlled variation (progymnasmata move)")
+        deck = REGISTER_DECKS[register]
+        title, desc = rng.choice(deck)
+        label = (
+            "Controlled variation (progymnasmata move)"
+            if register in ("general", "essay")
+            else f"Controlled variation ({register} move)"
+        )
+        lines.append(f"Mode: {label}")
         lines.append(f"- {title}: {desc}")
 
     lines.append(FLOOR_NOTE)
@@ -136,15 +222,20 @@ def roll_edit(rng: random.Random) -> str:
 
 
 def list_deck() -> str:
-    out = ["Surface liberties (draft):"]
-    for title, desc in SURFACE_LIBERTIES:
-        out.append(f"  - {title}: {desc}")
-    out.append("\nClassical moves (draft):")
-    for title, desc in CLASSICAL_MOVES:
-        out.append(f"  - {title}: {desc}")
-    out.append("\nEditorial biases (edit):")
-    for title, desc in EDIT_MOVES:
-        out.append(f"  - {title}: {desc}")
+    sections = [
+        ("Surface liberties (all draft registers):", SURFACE_LIBERTIES),
+        ("Essay / general moves (--register essay):", ESSAY_MOVES),
+        ("Technical moves (--register tech):", TECH_MOVES),
+        ("Memo / email moves (--register memo):", MEMO_MOVES),
+        ("Editorial biases (--mode edit):", EDIT_MOVES),
+    ]
+    out: list[str] = []
+    for header, items in sections:
+        if out:
+            out.append("")
+        out.append(header)
+        for title, desc in items:
+            out.append(f"  - {title}: {desc}")
     return "\n".join(out)
 
 
@@ -157,6 +248,12 @@ def main(argv: list[str]) -> int:
         choices=("draft", "edit"),
         default="draft",
         help="Drafting variation (default) or editing bias.",
+    )
+    parser.add_argument(
+        "--register",
+        choices=("general", "essay", "tech", "memo"),
+        default="general",
+        help="Target register for draft mode (default: general).",
     )
     parser.add_argument(
         "--seed",
@@ -178,7 +275,11 @@ def main(argv: list[str]) -> int:
     rng: random.Random = (
         random.Random(args.seed) if args.seed is not None else random.SystemRandom()
     )
-    print(roll_draft(rng) if args.mode == "draft" else roll_edit(rng))
+    print(
+        roll_draft(rng, register=args.register)
+        if args.mode == "draft"
+        else roll_edit(rng)
+    )
     return 0
 
 
