@@ -2,30 +2,49 @@
 
 **The standard, readable and copy-pasteable: [kaladinx.github.io/read-well](https://kaladinx.github.io/read-well/)**
 
-A writing standard for LLMs. Spend hours a day reading a model's prose and that prose is forming yours; the default style dulls your ear and blunts your thinking. This repo replaces it with the old standard: clear, concrete, vigorous, ordered English in the tradition of the progymnasmata and of Orwell, Lewis, Strunk, and Feynman.
+A writing standard for LLMs. Spend hours a day reading a model's prose and that prose is forming yours; default AI style dulls your ear with bureaucratic padding on one side and dopamine-chasing clickbait hooks on the other. This repo replaces both with the old standard: clear, concrete, vigorous, ordered English in the tradition of the progymnasmata and of Orwell, Lewis, Strunk, and Feynman: writing that edifies the reader and provokes real thought.
 
 You are what you consume; read well.
 
-## Two ways to use it
+## Three ways to use it
 
-### 1. As an Agent Skill
+The standard splits cleanly between **everyday voice** (always on) and **deliberate drafting or editing** (on demand, with controlled variation).
 
-For Claude Code, claude.ai, and other tools that support [Agent Skills](https://agentskills.io). [`SKILL.md`](./SKILL.md) gives the model the standard for everything it writes, and a multi-pass mode for editing existing text: tells, then flab, then force and order, gated by five questions.
+### 1. As an always-on agent rule (everyday voice)
+
+Paste [`prompts/rule.md`](./prompts/rule.md) into `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`. Because it stays under ~260 tokens, it shapes normal replies, explanations, and summaries without burning a skill load on routine turns.
+
+### 2. As an Agent Skill (drafting, editing, and controlled variation)
+
+For Claude Code, Antigravity, claude.ai, and other tools that support [Agent Skills](https://agentskills.io). [`SKILL.md`](./SKILL.md) handles substantial writing (articles, essays, docs, READMEs, emails) and a four-pass editing workflow: tells and hooks, then flab, then force/cadence/order, gated by five questions.
+
+It also bundles [`scripts/vary.py`](./scripts/vary.py), a zero-dependency randomizer that prevents mechanical rule-compliance, the second-order AI tell where every sentence obeys the checklist in lockstep. Before drafting or editing, it rolls either a relaxed surface habit or a classical *progymnasmata* move, while keeping the core floor (clarity, honesty, facts, no clickbait) fixed.
 
 ```sh
 git clone https://github.com/KaladinX/read-well
+
+# Claude Code (global)
 mkdir -p ~/.claude/skills
 cp -r read-well ~/.claude/skills/read-well
+
+# Project-local (Claude Code or Antigravity)
+cp -r read-well your-repo/.claude/skills/read-well
+# or: cp -r read-well your-repo/.agents/skills/read-well
 ```
 
-Per-project instead: copy the folder into `your-repo/.claude/skills/`.
+Test the variation roller directly:
 
-### 2. As a prompt
+```sh
+python3 scripts/vary.py --mode draft
+python3 scripts/vary.py --list
+```
 
-For any other LLM, paste into the system prompt or custom instructions:
+### 3. As a prompt (web chat LLMs)
+
+Paste into any model's system prompt or custom instructions:
 
 - [`prompts/system-prompt.md`](./prompts/system-prompt.md): the full standard.
-- [`prompts/short.md`](./prompts/short.md): compressed for tight character limits.
+- [`prompts/short.md`](./prompts/short.md): compressed for tight character limits (~1,350 characters).
 
 ## What it looks like
 
@@ -34,8 +53,9 @@ For any other LLM, paste into the system prompt or custom instructions:
 | The report is generated once per week by the server. | The server generates the report once a week. |
 | A brief network drop won't lose your work. | A brief network drop leaves your work intact. |
 | A revoked token can't be un-revoked, only replaced with a new one. | A revoked token stays revoked. Replace it with a new one instead. |
+| Most people think good writing is about vocabulary. It's not. It's about clarity. Read that again. | Good writing rarely fails for lack of words; it fails when the writer has not yet decided what is true. |
 
-The standard also knows what to keep. "There is no Save button" is a correct sentence: the absence is the point. Judge; don't pattern-match.
+The standard also knows what to keep. `"There is no Save button"` is a correct sentence: the absence is the point. Judge; don't pattern-match.
 
 ## License
 
